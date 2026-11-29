@@ -1,0 +1,101 @@
+/* ===== 项目机会看板 · 专用样式 ===== */
+
+/* Hero 微调 */
+.project-hero{padding-bottom:60px}
+
+/* 视图切换 */
+.view-toggle{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}
+.view-btn{padding:7px 16px;border-radius:7px;font-size:12.5px;font-weight:700;color:var(--ink-3);transition:all .18s}
+.view-btn:hover{color:var(--ink)}
+.view-btn.active{background:#fff;color:var(--brand);box-shadow:var(--shadow-sm)}
+
+/* ===== 看板视图 ===== */
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.kanban-col{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);min-height:400px;overflow:hidden}
+.col-head{padding:16px 18px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:10px;position:sticky;top:68px;z-index:2}
+.col-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.col-title{font-size:14px;font-weight:800;flex:1}
+.col-count{font-size:11px;font-weight:700;color:var(--ink-3);background:var(--bg);padding:3px 9px;border-radius:12px}
+.col-body{padding:14px;display:flex;flex-direction:column;gap:12px;max-height:1100px;overflow-y:auto}
+.col-body::-webkit-scrollbar{width:6px}
+.col-body::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:3px}
+
+/* 项目卡片 */
+.proj-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px 16px;cursor:pointer;transition:all .2s;box-shadow:var(--shadow-sm);border-left:3px solid var(--pc)}
+.proj-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--line-2);border-left-color:var(--pc)}
+.pc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.pc-ind{font-size:10px;font-weight:800;padding:3px 8px;border-radius:5px;letter-spacing:.3px}
+.pc-status{font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px}
+.pc-title{font-size:13.5px;font-weight:800;line-height:1.5;margin-bottom:8px;letter-spacing:-.1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-meta{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3);margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-amt{font-size:15px;font-weight:800;color:var(--brand);letter-spacing:-.3px;margin-bottom:3px}
+.pc-amt small{font-size:11px;color:var(--ink-3);font-weight:600;margin-left:2px}
+.pc-opp{font-size:11px;color:var(--ink-2);line-height:1.6;background:var(--bg);border-radius:6px;padding:8px 10px;margin-top:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-opp b{color:var(--brand)}
+
+/* 状态色 */
+.st-拟建{background:#eff6ff;color:#2563eb}
+.st-签约{background:#f0fdf4;color:#16a34a}
+.st-规划{background:#f5f3ff;color:#7c3aed}
+.st-在建{background:#fff7ed;color:#ea580c}
+.st-投产爬坡{background:#f0fdfa;color:#0d9488}
+.dot-拟建{background:#3b82f6} .dot-签约{background:#22c55e} .dot-规划{background:#8b5cf6}
+.dot-在建{background:#f97316} .dot-投产爬坡{background:#14b8a6}
+
+/* ===== 列表视图 ===== */
+.list-view{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.list-toolbar{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-2);font-weight:600}
+.list-sort select{height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;font-size:12px;color:var(--ink);background:#fff;outline:none;cursor:pointer}
+.table-wrap{overflow-x:auto}
+.project-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.project-table th{background:var(--bg);padding:12px 16px;text-align:left;font-weight:800;color:var(--ink-2);font-size:11.5px;white-space:nowrap;border-bottom:1px solid var(--line)}
+.project-table td{padding:13px 16px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:middle}
+.project-table tr:last-child td{border-bottom:none}
+.project-table tbody tr{cursor:pointer;transition:background .15s}
+.project-table tbody tr:hover{background:var(--brand-l)}
+.pt-name{font-weight:700;color:var(--ink);max-width:280px;line-height:1.5}
+.pt-amt{font-weight:800;color:var(--brand);white-space:nowrap}
+.pt-link{color:var(--brand);font-weight:700;font-size:12px}
+.pt-park{max-width:180px;line-height:1.5}
+
+/* ===== 详情抽屉增强 ===== */
+.opp-highlight{background:linear-gradient(135deg,#eff6ff,#f0fdfa);border:1px solid #bfdbfe;border-radius:10px;padding:14px 16px;margin-bottom:8px}
+.opp-highlight .val{color:var(--brand-d);font-weight:600}
+.status-badge-lg{display:inline-block;font-size:12px;font-weight:800;padding:5px 14px;border-radius:20px}
+
+/* ===== 响应式 ===== */
+@media(max-width:1080px){
+  .kanban{grid-template-columns:1fr;gap:14px}
+  .col-body{max-height:none}
+  .col-head{position:static;top:auto}
+}
+@media(max-width:760px){
+  .view-toggle{margin-top:10px}
+  .filter-selects{flex-wrap:wrap}
+}
+
+/* ===== 优先级星标 ===== */
+.priority-hint{font-size:12px;color:var(--ink-3);margin:10px 0 14px;padding-left:2px}
+.priority-hint .hl{color:var(--brand);font-weight:700}
+.stars{font-size:13px;letter-spacing:1px;white-space:nowrap;color:#fbbf24;line-height:1}
+.stars.interactive{cursor:pointer}
+.star-i{font-weight:400;color:#d1d5db;font-style:normal;cursor:pointer;transition:color .12s,transform .12s;display:inline-block}
+.star-i.on{color:#f59e0b}
+.star-i:hover{color:#fbbf24;transform:scale(1.2)}
+.stars.star-manual .star-i.on{color:#ea580c}
+.pc-head .stars{margin-left:auto;font-size:12px}
+.priority-block .val{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.priority-block .stars{font-size:16px}
+.score-note{font-size:11.5px;color:var(--ink-3);font-weight:400}
+
+/* ===== 对接渠道区块 ===== */
+.contact-block{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:15px 16px;margin-bottom:8px}
+.contact-block h4{color:var(--brand-d);margin-bottom:10px}
+.contact-row{display:grid;grid-template-columns:74px 1fr;gap:8px;margin-bottom:8px;font-size:12.5px;line-height:1.65}
+.contact-k{color:var(--ink-3);font-weight:700}
+.contact-v{color:var(--ink);word-break:break-all}
+.contact-link{color:var(--brand);text-decoration:none;border-bottom:1px dashed #93c5fd}
+.contact-link:hover{color:var(--brand-d)}
+.contact-tip{margin-top:10px;padding:10px 12px;background:#eff6ff;border-left:3px solid var(--brand);border-radius:0 6px 6px 0;font-size:12px;line-height:1.7;color:var(--ink-2)}
+.contact-tip b{color:var(--brand-d)}
+.contact-src{margin-top:9px;font-size:11px;color:var(--ink-3);line-height:1.5}

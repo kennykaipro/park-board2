@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国新兴产业园区情报站 | 科创·新能源·无人机·机器人·半导体</title>
+<meta name="description" content="全国新兴产业园区信息情报库，覆盖科创、新能源、无人机/低空经济、机器人、半导体五大方向81个代表性园区，提供检索、筛选、详情查看与数据导出。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="#1a56db"/>
+          <path d="M8 22V10l8 7 8-7v12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="6.5" r="2" fill="#60a5fa"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">新兴产业园区情报站</div>
+        <div class="brand-sub">EMERGING INDUSTRY PARK INTELLIGENCE</div>
+      </div>
+    </div>
+    <nav class="topnav">
+      <a href="#overview" class="active">总览</a>
+      <a href="#directory">园区库</a>
+      <a href="projects.html">项目机会看板</a>
+      <a href="#analytics">数据洞察</a>
+      <a href="#about">关于</a>
+    </nav>
+    <div class="topbar-actions">
+      <span class="update-badge">数据更新 2026.11</span>
+    </div>
+  </div>
+</header>
+
+<!-- Hero 区 -->
+<section class="hero" id="overview">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="dot"></span> NATIONAL INDUSTRIAL PARK INTELLIGENCE PLATFORM</div>
+      <h1>把握新兴产业<span class="accent">园区脉搏</span></h1>
+      <p class="hero-desc">聚焦科创、新能源、无人机/低空经济、机器人、半导体五大战略赛道，汇聚全国代表性产业园区的核心情报——产业定位、承载空间、龙头企业的、政策工具与落地规模，一库尽览。</p>
+      <div class="hero-actions">
+        <a href="#directory" class="btn btn-primary">进入园区库 <span>→</span></a>
+        <a href="projects.html" class="btn btn-ghost">项目机会看板 <span style="color:#93c5fd">74个在建拟建项目 ↗</span></a>
+        <button class="btn btn-ghost" onclick="exportCSV()">导出全部数据</button>
+      </div>
+    </div>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+</section>
+
+<!-- 数据状态栏 -->
+<div class="data-status-bar" id="dataStatusBar">
+  <div class="container ds-inner">
+    <div class="ds-left">
+      <span class="ds-dot"></span>
+      <span class="ds-time-text">数据加载中…</span>
+      <span class="ds-counts"></span>
+    </div>
+    <div class="ds-right">
+      <span class="ds-note">公开信息源 · 请以官方公告为准</span>
+      <button class="ds-refresh" id="dsRefreshBtn" onclick="refreshData()" title="刷新数据">↻ 刷新数据</button>
+    </div>
+  </div>
+</div>
+
+<!-- 产业方向卡片 -->
+<section class="section industries-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">INDUSTRY SECTORS</div>
+        <h2>五大产业方向</h2>
+      </div>
+      <p class="section-head-desc">点击产业卡片，快速筛选对应园区</p>
+    </div>
+    <div class="industry-grid" id="industryGrid"></div>
+  </div>
+</section>
+
+<!-- 看板引导条 -->
+<div class="board-banner">
+  <div class="container board-banner-inner">
+    <div class="bb-icon">◈</div>
+    <div class="bb-text">
+      <div class="bb-title">想进一步跟踪园区里的具体项目？</div>
+      <div class="bb-desc">项目机会看板收录 74 个在建/拟建项目，含投资规模、建设节点与可参与机会点</div>
+    </div>
+    <a href="projects.html" class="btn btn-primary">查看项目看板 →</a>
+  </div>
+</div>
+
+<!-- 园区目录 -->
+<section class="section directory-section" id="directory">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">PARK DIRECTORY</div>
+        <h2>园区信息库</h2>
+      </div>
+      <p class="section-head-desc" id="resultCount">共 81 个园区</p>
+    </div>
+
+    <!-- 检索与筛选栏 -->
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input type="text" id="searchInput" placeholder="搜索园区名称、企业、城市、产业方向…" autocomplete="off">
+        <button class="clear-search" id="clearSearch" title="清空">×</button>
+      </div>
+      <div class="filter-selects">
+        <select id="provinceFilter"><option value="">全部省市</option></select>
+        <select id="sortSelect">
+          <option value="default">默认排序</option>
+          <option value="industry">按产业方向</option>
+          <option value="province">按省市</option>
+          <option value="name">按名称</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 产业标签过滤 -->
+    <div class="tag-filters" id="tagFilters"></div>
+
+    <!-- 园区卡片网格 -->
+    <div class="park-grid" id="parkGrid"></div>
+
+    <!-- 空状态 -->
+    <div class="empty-state" id="emptyState" style="display:none">
+      <div class="empty-icon">⌕</div>
+      <h3>没有找到匹配的园区</h3>
+      <p>试试调整关键词或筛选条件</p>
+      <button class="btn btn-ghost" onclick="resetFilters()">重置筛选</button>
+    </div>
+  </div>
+</section>
+
+<!-- 数据洞察 -->
+<section class="section analytics-section" id="analytics">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">DATA INSIGHTS</div>
+        <h2>数据洞察</h2>
+      </div>
+      <p class="section-head-desc">基于当前收录数据的分布概览</p>
+    </div>
+    <div class="analytics-grid">
+      <div class="chart-card">
+        <h3>产业方向分布</h3>
+        <div class="bar-chart" id="industryChart"></div>
+      </div>
+      <div class="chart-card">
+        <h3>省市覆盖 TOP 10</h3>
+        <div class="bar-chart" id="regionChart"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 关于 -->
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="about-box">
+      <div>
+        <div class="section-kicker">ABOUT THIS PLATFORM</div>
+        <h2>关于本情报站</h2>
+        <p>本情报站聚焦于<span class="hl">信息收集与项目建设对接</span>需求，收录全国科创、新能源、无人机/低空经济、机器人、半导体五大新兴产业方向的代表性园区。每条信息包含园区名称、区位、产业定位、承载空间、代表企业、政策亮点、联系方式、发展规模及信息来源，便于前期调研、项目选址与合作对接。</p>
+        <p class="about-note">数据来源以各级政府官网、园区官网及权威媒体公开资料为主。部分联系方式与发展数据标注“待补充”或注明统计口径，建议在正式决策前通过园区招商部门二次核实。</p>
+      </div>
+      <div class="about-meta">
+        <div class="meta-item"><span class="meta-label">收录园区</span><span class="meta-value" id="metaParks">81</span></div>
+        <div class="meta-item"><span class="meta-label">产业方向</span><span class="meta-value">5</span></div>
+        <div class="meta-item"><span class="meta-label">覆盖省市</span><span class="meta-value" id="metaProvinces">—</span></div>
+        <div class="meta-item"><span class="meta-label">数据字段</span><span class="meta-value">10</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>新兴产业园区情报站 · 内部调研参考</div>
+    <div>数据仅供前期信息收集参考，请以官方发布为准</div>
+  </div>
+</footer>
+
+<!-- 详情抽屉 -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<aside class="detail-drawer" id="detailDrawer" aria-label="园区详情">
+  <div class="drawer-header">
+    <div class="drawer-header-top">
+      <span class="drawer-industry" id="drawerIndustry"></span>
+      <button class="drawer-close" onclick="closeDrawer()" title="关闭">×</button>
+    </div>
+    <h2 id="drawerName"></h2>
+    <div class="drawer-location" id="drawerLocation"></div>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<!-- 数据脚本 -->
+<script src="data-semiconductor.js"></script>
+<script src="data-newenergy.js"></script>
+<script src="data-drone.js"></script>
+<script src="data-robot.js"></script>
+<script src="data-innovation.js"></script>
+<script src="data-loader.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目机会看板 | 新兴产业园区情报站</title>
+<meta name="description" content="跟踪全国新兴产业园区在建与拟建项目，覆盖科创、新能源、无人机、机器人、半导体五大方向74个重点项目，提供状态看板、投资规模筛选、机会点标注与数据导出。">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="projects.css">
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="#1a56db"/>
+          <path d="M8 22V10l8 7 8-7v12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="6.5" r="2" fill="#60a5fa"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">新兴产业园区情报站</div>
+        <div class="brand-sub">EMERGING INDUSTRY PARK INTELLIGENCE</div>
+      </div>
+    </div>
+    <nav class="topnav">
+      <a href="index.html#overview">总览</a>
+      <a href="index.html#directory">园区库</a>
+      <a href="projects.html" class="active">项目机会看板</a>
+      <a href="index.html#analytics">数据洞察</a>
+      <a href="index.html#about">关于</a>
+    </nav>
+    <div class="topbar-actions">
+      <span class="update-badge">数据更新 2026.11</span>
+    </div>
+  </div>
+</header>
+
+<!-- Hero 区 -->
+<section class="hero project-hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="dot"></span> PROJECT OPPORTUNITY BOARD</div>
+      <h1>跟踪项目动态<span class="accent">捕捉建设机遇</span></h1>
+      <p class="hero-desc">聚焦全国新兴产业园区在建与拟建项目，按建设阶段分组跟踪——投资规模、建设内容、关键节点、项目主体与可参与机会点，一板掌握项目对接先机。</p>
+      <div class="hero-actions">
+        <a href="#board" class="btn btn-primary">进入看板 <span>→</span></a>
+        <button class="btn btn-ghost" onclick="exportProjectsCSV()">导出项目数据</button>
+      </div>
+    </div>
+    <div class="hero-stats" id="projectHeroStats"></div>
+  </div>
+</section>
+
+<!-- 数据状态栏 -->
+<div class="data-status-bar" id="dataStatusBar">
+  <div class="container ds-inner">
+    <div class="ds-left">
+      <span class="ds-dot"></span>
+      <span class="ds-time-text">数据加载中…</span>
+      <span class="ds-counts"></span>
+    </div>
+    <div class="ds-right">
+      <span class="ds-note">公开信息源 · 请以官方公告为准</span>
+      <button class="ds-refresh" id="dsRefreshBtn" onclick="refreshData()" title="刷新数据">↻ 刷新数据</button>
+    </div>
+  </div>
+</div>
+
+<!-- 看板主体 -->
+<section class="section board-section" id="board">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">OPPORTUNITY KANBAN</div>
+        <h2>项目机会看板</h2>
+      </div>
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="board" onclick="setView('board')">看板视图</button>
+        <button class="view-btn" data-view="list" onclick="setView('list')">列表视图</button>
+      </div>
+    </div>
+
+    <!-- 检索与筛选 -->
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input type="text" id="projectSearch" placeholder="搜索项目名称、园区、企业、机会点…" autocomplete="off">
+        <button class="clear-search" id="clearProjectSearch" title="清空">×</button>
+      </div>
+      <div class="filter-selects">
+        <select id="provinceFilterP"><option value="">全部省市</option></select>
+        <select id="amountFilter">
+          <option value="">投资规模</option>
+          <option value="0-10">10亿以下</option>
+          <option value="10-50">10-50亿</option>
+          <option value="50-100">50-100亿</option>
+          <option value="100+">100亿以上</option>
+        </select>
+        <select id="starFilter">
+          <option value="">全部优先级</option>
+          <option value="5">★★★★★ 五星</option>
+          <option value="4">★★★★☆ 四星及以上</option>
+          <option value="3">★★★☆☆ 三星及以上</option>
+          <option value="1">我的星标</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tag-filters" id="projectTagFilters"></div>
+    <div class="priority-hint">优先级由<span class="hl">投资额</span>与<span class="hl">机会匹配度</span>自动评分，点击卡片右上角 ☆ 可手动标注，标注结果保存在本机浏览器</div>
+
+    <!-- 看板视图 -->
+    <div class="kanban" id="kanbanView"></div>
+
+    <!-- 列表视图 -->
+    <div class="list-view" id="listView" style="display:none">
+      <div class="list-toolbar">
+        <span id="listCount">共 0 个项目</span>
+        <div class="list-sort">
+          <select id="listSort">
+            <option value="default">默认排序</option>
+            <option value="invest-desc">投资额从高到低</option>
+            <option value="invest-asc">投资额从低到高</option>
+            <option value="industry">按产业方向</option>
+            <option value="province">按省市</option>
+            <option value="star-desc">按优先级 ★ 高到低</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="project-table">
+          <thead><tr>
+            <th>项目名称</th><th>产业</th><th>所属园区</th><th>状态</th><th>投资规模</th><th>优先级</th><th>关键节点</th><th>操作</th>
+          </tr></thead>
+          <tbody id="projectTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 空状态 -->
+    <div class="empty-state" id="projectEmpty" style="display:none">
+      <div class="empty-icon">⌕</div>
+      <h3>没有找到匹配的项目</h3>
+      <p>试试调整关键词或筛选条件</p>
+      <button class="btn btn-ghost" onclick="resetProjectFilters()">重置筛选</button>
+    </div>
+  </div>
+</section>
+
+<!-- 投资洞察 -->
+<section class="section analytics-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">INVESTMENT INSIGHTS</div>
+        <h2>投资分布洞察</h2>
+      </div>
+      <p class="section-head-desc">基于已披露投资额的项目统计</p>
+    </div>
+    <div class="analytics-grid">
+      <div class="chart-card">
+        <h3>各产业投资规模（亿元）</h3>
+        <div class="bar-chart" id="investByIndustry"></div>
+      </div>
+      <div class="chart-card">
+        <h3>重点项目 TOP 8（按投资额）</h3>
+        <div class="bar-chart" id="topProjects"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 说明 -->
+<section class="section about-section">
+  <div class="container">
+    <div class="about-box">
+      <div>
+        <div class="section-kicker">HOW TO USE</div>
+        <h2>看板使用说明</h2>
+        <p>本看板按建设阶段将项目分为<span class="hl">前期策划、在建、投产爬坡</span>三列跟踪。点击任意项目卡片可查看完整信息，重点阅读<span class="hl">「可参与机会点」</span>字段——该字段从工程总包、设备采购、供应链配套、园区运营等角度梳理了可切入的商业机会。每个项目的<span class="hl">「招商/招标对接渠道」</span>提供对接机构、公开电话/邮箱、招标平台与对接建议，均附公开来源。</p>
+        <p>优先级<span class="hl">★ 星标</span>按投资额与机会匹配度自动评分，点击星星可手动覆盖；筛选栏支持按星级过滤与「我的星标」查看，标注结果保存在本机浏览器。</p>
+        <p class="about-note">数据来自政府项目公示、环评批复、招标公告、企业公告与权威媒体。投资额存在多口径的项目已在字段中标注；标注"待补充"的字段建议通过官方渠道二次核实。建议在正式对接前，通过公共资源交易平台确认最新招标状态。</p>
+      </div>
+      <div class="about-meta">
+        <div class="meta-item"><span class="meta-label">跟踪项目</span><span class="meta-value" id="metaProjects">74</span></div>
+        <div class="meta-item"><span class="meta-label">在建项目</span><span class="meta-value" id="metaBuilding">50</span></div>
+        <div class="meta-item"><span class="meta-label">前期项目</span><span class="meta-value" id="metaEarly">14</span></div>
+        <div class="meta-item"><span class="meta-label">披露总投资</span><span class="meta-value" id="metaInvest">3536<small style="font-size:13px">亿</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>新兴产业园区情报站 · 项目机会看板 · 内部调研参考</div>
+    <div>数据仅供前期信息收集参考，请以官方发布为准</div>
+  </div>
+</footer>
+
+<!-- 详情抽屉 -->
+<div class="drawer-overlay" id="projectDrawerOverlay" onclick="closeProjectDrawer()"></div>
+<aside class="detail-drawer" id="projectDetailDrawer" aria-label="项目详情">
+  <div class="drawer-header">
+    <div class="drawer-header-top">
+      <span class="drawer-industry" id="pDrawerIndustry"></span>
+      <button class="drawer-close" onclick="closeProjectDrawer()" title="关闭">×</button>
+    </div>
+    <h2 id="pDrawerName"></h2>
+    <div class="drawer-location" id="pDrawerLocation"></div>
+  </div>
+  <div class="drawer-body" id="pDrawerBody"></div>
+</aside>
+
+<!-- 数据脚本 -->
+<script src="projects-data-semiconductor.js"></script>
+<script src="projects-data-newenergy.js"></script>
+<script src="projects-data-drone.js"></script>
+<script src="projects-data-robot.js"></script>
+<script src="projects-data-innovation.js"></script>
+<script src="contacts-data.js"></script>
+<script src="data-loader.js"></script>
+<script src="projects.js"></script>
+</body>
+</html>
