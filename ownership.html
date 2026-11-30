@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出资方穿透报告 | 新兴产业园区情报站</title>
+<meta name="description" content="8个重点在建拟建项目的业主出资方穿透：股东结构、实际控制人、出资性质、决策链，全部来自公开工商登记与上市公告。">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ownership.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="#1a56db"/>
+          <path d="M8 22V10l8 7 8-7v12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="6.5" r="2" fill="#60a5fa"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">新兴产业园区情报站</div>
+        <div class="brand-sub">EMERGING INDUSTRY PARK INTELLIGENCE</div>
+      </div>
+    </div>
+    <nav class="topnav">
+      <a href="index.html#overview">总览</a>
+      <a href="index.html#directory">园区库</a>
+      <a href="projects.html">项目机会看板</a>
+    </nav>
+    <div class="topbar-actions"><span class="update-badge">核实于 2026.11.30</span></div>
+  </div>
+</header>
+
+<section class="ow-hero">
+  <div class="ow-hero-inner">
+    <div class="ow-eyebrow">OWNERSHIP DUE DILIGENCE · 出资方穿透</div>
+    <h1>谁在真正出钱<span class="accent">谁拍板</span></h1>
+    <p>从 75 个项目中按投资额、出资方代表性与可参与性挑出 8 个重点，逐个穿透工商登记与上市公告：项目公司 → 直接股东 → 实际控制人 → 决策链。所有结论均附公开来源链接，可自行复核。</p>
+    <div class="ow-disclaimer">本页只记录可查证的法人股权关系；自然人籍贯/地域出身不在公开登记中，也不作为判断依据</div>
+  </div>
+</section>
+
+<div class="ow-section">
+  <div class="ow-summary" id="owSummary"></div>
+  <div class="ow-filters" id="owFilters"></div>
+  <div id="owList"></div>
+
+  <div class="ow-method">
+    <h3>怎么读这份报告</h3>
+    <ul>
+      <li><strong>出资性质</strong>决定对接策略：国资项目走招标与平台公司，决策链长但付款稳；民企/上市系决策快，看重技术匹配与商务条件。</li>
+      <li><strong>穿透层级</strong>里"无实际控制人"不代表没人负责，而要看前几大股东的一致行动与董事会席位。</li>
+      <li><strong>代建模式</strong>要留意：如先进光储基地由地方平台代建厂房，施工总包可能在城发集团而非项目运营公司手上。</li>
+      <li><strong>注意"运营方 ≠ 出资方"</strong>：欣旺达在光储基地只占 20%，出钱的是合肥国资；沃飞长空则是吉利系民营资本主导。</li>
+      <li>所有数据核实于 2026-11-30，股权结构随融资/增资变化，重大决策前请点击来源链接复核最新公告。</li>
+    </ul>
+  </div>
+</div>
+
+<script src="ownership-data.js"></script>
+<script>
+(function(){
+  var D = window.OWNERSHIP_DATA || [];
+  var state = { filter: "all" };
+
+  function renderSummary(){
+    var total = D.reduce(function(s,x){return s+x.investment;},0);
+    var stateN = D.filter(function(x){return x.natureType==="state";}).length;
+    var avg = (total/D.length).toFixed(1);
+    document.getElementById("owSummary").innerHTML =
+      '<div class="ow-stat"><div class="ow-stat-num">'+D.length+'</div><div class="ow-stat-label">重点穿透项目</div></div>'+
+      '<div class="ow-stat"><div class="ow-stat-num">'+total.toFixed(1)+'</div><div class="ow-stat-label">涉及投资额（亿元）</div></div>'+
+      '<div class="ow-stat"><div class="ow-stat-num">'+stateN+'/'+D.length+'</div><div class="ow-stat-label">国资主导项目</div></div>'+
+      '<div class="ow-stat"><div class="ow-stat-num">'+avg+'</div><div class="ow-stat-label">平均投资（亿元）</div></div>';
+  }
+
+  function renderFilters(){
+    var opts = [{k:"all",t:"全部"},{k:"state",t:"国资主导"},{k:"private",t:"民营资本"}];
+    var inds = [];
+    D.forEach(function(x){ if(inds.indexOf(x.industry)<0) inds.push(x.industry); });
+    inds.forEach(function(i){ opts.push({k:"ind:"+i,t:i}); });
+    document.getElementById("owFilters").innerHTML = opts.map(function(o){
+      return '<button class="ow-filter'+(state.filter===o.k?' active':'')+'" data-k="'+o.k+'">'+o.t+'</button>';
+    }).join("")+'<span class="ow-count" id="owCount"></span>';
+    document.querySelectorAll(".ow-filter").forEach(function(b){
+      b.onclick = function(){ state.filter = b.getAttribute("data-k"); renderFilters(); renderList(); };
+    });
+  }
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function renderList(){
+    var list = D.filter(function(x){
+      if(state.filter==="all") return true;
+      if(state.filter==="state"||state.filter==="private") return x.natureType===state.filter;
+      if(state.filter.indexOf("ind:")===0) return x.industry===state.filter.slice(4);
+      return true;
+    });
+    document.getElementById("owCount").textContent = "显示 "+list.length+" 个项目";
+    if(!list.length){ document.getElementById("owList").innerHTML = '<div class="ow-card"><div class="ow-card-body" style="display:block">无匹配项目</div></div>'; return; }
+
+    document.getElementById("owList").innerHTML = list.map(function(x,idx){
+      var sh = x.shareholders.map(function(s){
+        return '<tr><td>'+esc(s.name)+'</td><td class="ow-pct">'+esc(s.pct)+'</td><td>'+esc(s.bg)+'</td></tr>';
+      }).join("");
+      var src = x.source.map(function(s){
+        return '<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t)+' ↗</a></li>';
+      }).join("");
+      return '<div class="ow-card'+(idx===0?' open':'')+'">'+
+        '<div class="ow-card-head" onclick="this.parentNode.classList.toggle(\'open\')">'+
+          '<span class="ow-card-id">'+esc(x.id)+'</span>'+
+          '<div class="ow-card-main">'+
+            '<div class="ow-card-title">'+esc(x.project)+'</div>'+
+            '<div class="ow-card-meta"><span>'+esc(x.industry)+'</span><span>'+esc(x.city)+'</span><span>业主：'+esc(x.entity)+'</span><span class="ow-badge '+x.natureType+'">'+esc(x.nature)+'</span></div>'+
+          '</div>'+
+          '<div class="ow-inv">'+x.investment+' 亿</div>'+
+          '<span class="ow-toggle">⌄</span>'+
+        '</div>'+
+        '<div class="ow-card-body">'+
+          '<div class="ow-block"><div class="ow-block-title">出资穿透链</div><div class="ow-chain">'+esc(x.chain)+'</div></div>'+
+          '<div class="ow-block"><div class="ow-block-title">主要股东</div><table class="ow-table"><thead><tr><th>股东</th><th>持股/出资</th><th>背景</th></tr></thead><tbody>'+sh+'</tbody></table></div>'+
+          '<div class="ow-block"><div class="ow-block-title">实际控制人与判断</div><div class="ow-text">'+esc(x.control)+'</div></div>'+
+          '<div class="ow-block"><div class="ow-block-title">决策链与对接提示</div><div class="ow-text">'+esc(x.decision)+'</div></div>'+
+          '<div class="ow-block"><div class="ow-block-title">信息来源</div><ul class="ow-source">'+src+'</ul><div class="ow-note">核实日期：'+esc(x.verified)+'</div></div>'+
+        '</div>'+
+      '</div>';
+    }).join("");
+  }
+
+  renderSummary(); renderFilters(); renderList();
+})();
+</script>
+</body>
+</html>
