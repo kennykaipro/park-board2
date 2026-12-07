@@ -6,9 +6,10 @@ const INDUSTRY_CONFIG_P = {
   "无人机": { color:"#0891b2", bg:"#ecfeff", icon:"✈" },
   "机器人": { color:"#d97706", bg:"#fffbeb", icon:"⚙" },
   "科创":   { color:"#db2777", bg:"#fdf2f8", icon:"✦" },
-  "城市地标": { color:"#7c3aed", bg:"#f5f3ff", icon:"▣" }
+  "城市地标": { color:"#7c3aed", bg:"#f5f3ff", icon:"▣" },
+  "总部大楼": { color:"#0d9488", bg:"#f0fdfa", icon:"◧" }
 };
-const IND_ORDER_P = ["科创","新能源","无人机","机器人","半导体","城市地标"];
+const IND_ORDER_P = ["科创","新能源","无人机","机器人","半导体","城市地标","总部大楼"];
 // 三列看板分组
 const COLUMN_GROUPS = [
   { key:"early",   title:"前期策划", statuses:["拟建","签约","规划"], dot:"#3b82f6" },

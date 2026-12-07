@@ -11,7 +11,7 @@ global.window = {};
 // 园区数据
 ["semiconductor","newenergy","drone","robot","innovation"].forEach(n=>require(path.join(dir,`data-${n}.js`)));
 // 项目数据
-["semiconductor","newenergy","drone","robot","innovation","landmark"].forEach(n=>require(path.join(dir,`projects-data-${n}.js`)));
+["semiconductor","newenergy","drone","robot","innovation","landmark","hq"].forEach(n=>require(path.join(dir,`projects-data-${n}.js`)));
 // 对接渠道
 require(path.join(dir,"contacts-data.js"));
 
